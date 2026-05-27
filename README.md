@@ -27,6 +27,7 @@ docker compose up --build
 Після запуску:
 
 - API: http://localhost:8000
+- Простий вебінтерфейс: http://localhost:8000
 - Swagger UI: http://localhost:8000/docs
 - Mongo Express: http://localhost:8081
 
@@ -74,6 +75,38 @@ pytest
 ```
 
 Тести використовують fake-репозиторій і не потребують реального MongoDB.
+
+## Continuous Integration
+
+У проєкті налаштовано GitHub Actions workflow:
+
+```text
+.github/workflows/ci.yml
+```
+
+Pipeline запускається для `pull_request` у `main` і для `push` у `main`.
+
+Обов'язкові кроки:
+
+- `Build Docker images` - збирає Docker image для API та worker.
+- `Run tests` - встановлює залежності та запускає `pytest`.
+- `Static analysis` - запускає `ruff check app tests worker`.
+
+Щоб статус pipeline блокував merge при помилках, у GitHub потрібно налаштувати:
+
+```text
+Settings -> Branches -> Add branch protection rule
+```
+
+Рекомендовані параметри:
+
+- Branch name pattern: `main`
+- Require a pull request before merging
+- Require status checks to pass before merging
+- Required checks:
+  - `Build Docker images`
+  - `Run tests`
+  - `Static analysis`
 
 ## Публікація на GitHub
 

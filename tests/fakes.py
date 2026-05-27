@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from app.repositories.notes import NoteRepository
@@ -10,7 +10,7 @@ class FakeNoteRepository(NoteRepository):
         self.notes: dict[str, NoteOut] = {}
 
     async def create(self, payload: NoteCreate) -> NoteOut:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         note = NoteOut(
             id=str(uuid4()),
             title=payload.title,
@@ -36,7 +36,7 @@ class FakeNoteRepository(NoteRepository):
             update={
                 "title": payload.title if payload.title is not None else note.title,
                 "content": payload.content if payload.content is not None else note.content,
-                "updated_at": datetime.now(timezone.utc),
+                "updated_at": datetime.now(UTC),
             }
         )
         self.notes[note_id] = updated

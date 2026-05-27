@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from bson import ObjectId
 from motor.motor_asyncio import AsyncIOMotorDatabase
@@ -34,7 +34,7 @@ class MongoNoteRepository(NoteRepository):
         self.collection = database["notes"]
 
     async def create(self, payload: NoteCreate) -> NoteOut:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         document = {
             "title": payload.title,
             "content": payload.content,
@@ -65,7 +65,7 @@ class MongoNoteRepository(NoteRepository):
         if not update_data:
             return await self.get(note_id)
 
-        update_data["updated_at"] = datetime.now(timezone.utc)
+        update_data["updated_at"] = datetime.now(UTC)
         document = await self.collection.find_one_and_update(
             {"_id": object_id},
             {"$set": update_data},

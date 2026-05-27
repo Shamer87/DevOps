@@ -1,6 +1,6 @@
 import os
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pymongo import MongoClient
 
@@ -19,7 +19,7 @@ def main() -> None:
             {
                 "service": "worker",
                 "status": "alive",
-                "created_at": datetime.now(timezone.utc),
+                "created_at": datetime.now(UTC),
             }
         )
         print("Worker heartbeat saved", flush=True)

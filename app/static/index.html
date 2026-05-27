@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DevOps Notes</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Python + MongoDB + Docker</p>
+            <h1>DevOps Notes</h1>
+          </div>
+          <a class="docs-link" href="/docs">API docs</a>
+        </header>
+
+        <section class="composer" aria-labelledby="composer-title">
+          <h2 id="composer-title">Нова нотатка</h2>
+          <form id="note-form">
+            <label>
+              Назва
+              <input id="title" name="title" placeholder="Наприклад: Лабораторна 1" required maxlength="120" />
+            </label>
+            <label>
+              Текст
+              <textarea id="content" name="content" placeholder="Що потрібно зберегти?" required maxlength="2000"></textarea>
+            </label>
+            <div class="form-actions">
+              <button id="submit-button" type="submit">Додати нотатку</button>
+              <button id="cancel-button" class="secondary" type="button" hidden>Скасувати</button>
+            </div>
+          </form>
+          <p id="message" class="message" role="status"></p>
+        </section>
+
+        <section class="notes-section" aria-labelledby="notes-title">
+          <div class="section-heading">
+            <h2 id="notes-title">Нотатки</h2>
+            <button id="refresh-button" class="secondary" type="button">Оновити</button>
+          </div>
+          <div id="notes" class="notes"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
