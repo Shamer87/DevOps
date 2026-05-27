@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devops-notes-config
+  namespace: devops-lab
+data:
+  MONGO_URL: mongodb://mongodb:27017
+  MONGO_DB: devops_lab
+  WORKER_INTERVAL_SECONDS: "15"

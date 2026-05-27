@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-notes-worker
+  namespace: devops-lab
+  labels:
+    app: devops-notes-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-notes-worker
+  template:
+    metadata:
+      labels:
+        app: devops-notes-worker
+    spec:
+      containers:
+        - name: worker
+          image: devops-notes-worker:latest
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef:
+                name: devops-notes-config
+          readinessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import os; from pymongo import MongoClient; MongoClient(os.environ['MONGO_URL']).admin.command('ping')"
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            exec:
+              command:
+                - python
+                - -c
+                - "import os; from pymongo import MongoClient; MongoClient(os.environ['MONGO_URL']).admin.command('ping')"
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
