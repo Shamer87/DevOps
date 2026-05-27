@@ -1,0 +1,10 @@
+DevOps Notes has been installed.
+
+Check pods:
+  kubectl get pods -n {{ .Release.Namespace }}
+
+Open the application:
+  kubectl port-forward service/{{ include "devops-notes.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+
+Then visit:
+  http://localhost:{{ .Values.service.port }}

@@ -1,0 +1,36 @@
+replicaCount: 2
+
+image:
+  repository: devops-notes-api
+  pullPolicy: Never
+  tag: latest
+
+worker:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: devops-notes-worker
+    pullPolicy: Never
+    tag: latest
+  intervalSeconds: 15
+
+service:
+  type: ClusterIP
+  port: 8000
+  targetPort: 8000
+
+env:
+  mongoDb: devops_lab
+  mongoUrl: mongodb://mongodb:27017
+
+resources: {}
+
+mongodb:
+  fullnameOverride: mongodb
+  auth:
+    enabled: false
+  persistence:
+    enabled: false
+  service:
+    ports:
+      mongodb: 27017
